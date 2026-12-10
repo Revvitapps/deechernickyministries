@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { book, ministry } from "@/data/ministry";
 import { pageMetadata } from "@/lib/seo";
@@ -59,6 +60,7 @@ export default function ComingSoon() {
           <span>{ministry.mail.oneLine}</span>
           <a href={`mailto:${ministry.email}`}>{ministry.email}</a>
           <a href={ministry.phone.href}>{ministry.phone.display}</a>
+          <Link href="/privacy">Privacy</Link>
         </div>
         <div>© {new Date().getFullYear()} {ministry.name}</div>
       </footer>
