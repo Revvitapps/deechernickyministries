@@ -4,6 +4,8 @@
 
 ## 0. Status and decisions (living: update this first)
 
+- **2026-12-10** Matthew asked for Google Analytics on every site without it. GA4 property `deechernickyministries.org` (p569060747, Revvit.io account a365392837 under matthew@revvit.io, Chicago time), web stream 16525104890, measurement ID `G-SYCQF55VBW` set as `NEXT_PUBLIC_GA_ID` (Production) in Vercel project deechernickyministries. `components/google-analytics.tsx` loads it on production only. The site still has no privacy page; GA4 sets `_ga` cookies.
+
 - **2026-10-28 (latest)** Matthew: what's wanted now is a **simple coming-soon page** saying the ministry will be up and running soon, as in his draft. `main` = that page. The one-page site moved to `site-full`; the app stays on `pwa-full`. Repo: Revvitapps/deechernickyministries.
 
 - **2026-10-28** Matthew: this is a **single-page landing page to be ready for January 1**, not a multi-screen app yet. Everything is now one page at `/` with section anchors; the multi-screen PWA (tab bar, Give orb, Ask helper, install prompt, per-topic routes) is saved on the `pwa-full` branch for the app phase. Manifest, service worker and offline page stay on main.
