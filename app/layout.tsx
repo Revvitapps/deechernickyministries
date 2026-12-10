@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Pwa } from "@/components/pwa";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { ministry } from "@/data/ministry";
 import { siteUrl } from "@/lib/site";
 import { indexingEnabled, pages, siteJsonLd } from "@/lib/seo";
@@ -10,6 +11,9 @@ import { indexingEnabled, pages, siteJsonLd } from "@/lib/seo";
 // Faces from Matthew's coming-soon draft.
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 const body = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-body", display: "swap" });
+
+// GA4 loads on the Vercel production deployment only, once NEXT_PUBLIC_GA_ID is set.
+const gaId = process.env.VERCEL_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID : undefined;
 
 export const viewport: Viewport = {
   themeColor: "#141a2e",
@@ -41,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Pwa />
         {children}
         <Analytics />
+        <GoogleAnalytics id={gaId} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />
       </body>
     </html>
