@@ -21,6 +21,10 @@ try {
     assert.equal(res.status, 308, `${from} permanent redirect`);
     assert.equal(new URL(res.headers.get("location"), base).pathname, "/", `${from} target`);
   }
+  const privacy = await fetch(base + "/privacy");
+  assert.equal(privacy.status, 200, "/privacy");
+  for (const needle of ["Google Analytics", "Vercel Web Analytics", "_ga"]) assert.ok((await privacy.clone().text()).includes(needle), `/privacy contains ${needle}`);
+  assert.ok(html.includes('href="/privacy"'), "home links to /privacy");
   assert.equal((await fetch(base + "/nope")).status, 404);
   console.log(`PASS routes: coming-soon page, PWA files, robots, ${legacy.length} legacy redirects, 404.`);
 } finally {

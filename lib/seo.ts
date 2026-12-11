@@ -10,12 +10,13 @@ export const indexingEnabled = () => process.env.SITE_INDEXING === "on";
 
 export const absoluteUrl = (path: string) => siteUrl + (path.startsWith("/") ? path : `/${path}`);
 
-export type PageKey = "home";
+export type PageKey = "home" | "privacy";
 
 type PageSeo = { path: string; title: string; description: string; priority: number };
 
 export const pages: Record<PageKey, PageSeo> = {
   home: { path: "/", title: `${ministry.name} | Destin, Florida`, description: "Dee Chernicky Ministries, Destin, Florida. Ignite a fire for God's presence and His Word. Our new home is coming soon.", priority: 1 },
+  privacy: { path: "/privacy", title: "Privacy", description: "How the Dee Chernicky Ministries website uses analytics and cookies, and how to opt out.", priority: 0.3 },
 };
 
 export function pageMetadata(key: PageKey): Metadata {

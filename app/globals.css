@@ -70,3 +70,16 @@ footer a:hover { color: var(--ember-2); }
   .book { width: calc(100% - 32px); margin: 0 auto; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 36px 24px; border-radius: 48px; gap: 22px; }
   footer { padding: 44px 16px 36px; flex-direction: column; align-items: flex-start; }
 }
+
+/* Privacy page: full width on phones, a readable column on wide screens. */
+.legal { padding: 56px 24px 24px; }
+.legal-inner { width: 100%; max-width: 760px; margin: 0 auto; }
+.legal h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); margin: 18px 0 8px; }
+.legal .updated { color: var(--muted); font-size: 0.9rem; }
+.legal h2 { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 1.5rem; color: var(--ember-2); margin: 36px 0 10px; }
+.legal p, .legal li { color: var(--ink); opacity: 0.92; line-height: 1.7; }
+.legal p + p { margin-top: 12px; }
+.legal ul { padding-left: 20px; margin-top: 8px; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--ember-2); text-decoration: none; border-bottom: 1px solid rgba(243, 199, 132, 0.4); overflow-wrap: anywhere; }
+.legal code { font-size: 0.9em; }
